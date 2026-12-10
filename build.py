@@ -103,7 +103,13 @@ def load_stories():
                     stories.append(s)
     # Newest first; slug as a stable tiebreak so same-day ordering is
     # deterministic (and the day's featured story can lead the homepage).
-    stories.sort(key=lambda s: (s["published_at"], s["slug"]), reverse=True)
+    # A story with "demoted": true sinks below all others (Pastor Whyte's
+    # direction, e.g. the Pope story demoted 2026-12-10) without changing
+    # its published date.
+    stories.sort(
+        key=lambda s: (not s.get("demoted"), s["published_at"], s["slug"]),
+        reverse=True,
+    )
     return stories
 
 
