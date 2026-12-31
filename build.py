@@ -159,6 +159,15 @@ def nav(prefix, current="home"):
     return '<nav class="main-nav" aria-label="Sections"><ul>\n' + "\n".join(items) + "\n</ul></nav>\n"
 
 
+def radio_banner():
+    return """<div class="radio-banner" style="background:#14304d;border-bottom:3px solid #B30D1E;padding:13px 16px;text-align:center;font-family:Georgia,'Times New Roman',serif;">
+  <a href="https://glsiradio.org/public/glsiradio" style="color:#ffffff;font-size:19px;font-weight:bold;text-decoration:none;letter-spacing:.02em;">GLSI Radio &mdash; Listen Live</a>
+  <span style="color:#c9d4e0;font-size:15px;"> &nbsp;&middot;&nbsp; The preaching of Daniel Whyte III, 24 hours a day &mdash; </span>
+  <a href="https://glsiradio.org/public/glsiradio" style="color:#ffd9dc;font-size:15.5px;font-weight:bold;">Listen now &rarr;</a>
+</div>
+"""
+
+
 def footer(prefix):
     pocket_links = "\n".join(
         f'<li><a href="{prefix}index.html#{slugify(p)}">{esc(p)}</a></li>' for p in POCKETS
@@ -276,6 +285,7 @@ def build_index(stories):
         + utility_bar()
         + masthead("")
         + nav("", current="home")
+        + radio_banner()
         + '<main class="container">\n'
         + lead_html
         + pockets_html
